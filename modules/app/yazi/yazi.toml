@@ -9,15 +9,15 @@ sort_sensitive = true
 
 [[opener.edit]]
 block = true
-run = "nvim \"%s\""
+run = "nvim %s"
 
 [[opener.edit]]
 block = false
-run = "code \"%s\""
+run = "code %s"
 
 [[opener.edit]]
 block = false
-run = "kate \"%s\""
+run = "kate %s"
 
 [[plugin.prepend_fetchers]]
 url   = "*"
