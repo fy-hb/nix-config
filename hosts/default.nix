@@ -60,6 +60,17 @@ in
       ];
     };
 
+    nixosConfigurations."qaq" = nixpkgs.lib.nixosSystem rec {
+      system = "x86_64-linux";
+      specialArgs = { inherit inputs system; };
+      modules = [
+        ./pc2/config.nix
+        (genUserConf { username = "frost_ice"; })
+        self.defaultModules
+        self.nixosModules.a
+      ];
+    };
+
     homeConfigurations.frost_ice = home-manager.lib.homeManagerConfiguration {
       pkgs = nixpkgs.legacyPackages.x86_64-linux;
       modules = [
